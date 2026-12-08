@@ -26,10 +26,14 @@ function flip(leaf, turned){
 }
 
 /* play a video only while its page is visible */
+function playWhenReady(v){
+  if (v.readyState >= 3) v.play().catch(()=>{});
+  else v.addEventListener('canplay', () => v.play().catch(()=>{}), { once:true });
+}
 function syncVideos(){
   leaves.forEach((leaf, i) => {
-    leaf.querySelectorAll('.front video').forEach(v => (i === current)     ? v.play().catch(()=>{}) : v.pause());
-    leaf.querySelectorAll('.back video').forEach(v  => (i === current - 1) ? v.play().catch(()=>{}) : v.pause());
+    leaf.querySelectorAll('.front video').forEach(v => (i === current)     ? playWhenReady(v) : v.pause());
+    leaf.querySelectorAll('.back video').forEach(v  => (i === current - 1) ? playWhenReady(v) : v.pause());
   });
 }
 
