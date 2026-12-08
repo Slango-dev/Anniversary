@@ -1,0 +1,89 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Homemade+Apple&display=swap');
+/* ##############################################################################
+   COLOURS & FONTS: change these first to restyle the whole book
+   ############################################################################## */
+:root{
+  --paper:#f4ecdd;      /* page colour            */
+  --ink:#3b2a22;        /* text colour            */
+  --accent:#8c1c24;     /* cover / highlights     */
+  --page-w:min(42vw,380px);   /* width of ONE page */
+  --page-h:calc(var(--page-w)*1.35);
+}
+*{box-sizing:border-box;margin:0}
+body{min-height:100vh;display:grid;place-items:center;background:#1c1412;font-family:'Playfair Display',serif;color:var(--ink);overflow:hidden}
+
+/* ##############################################################################
+   THE BOOK: 3D stage. perspective gives the page-turn its depth
+   ############################################################################## */
+.scene{perspective:2200px}
+.book{position:relative;width:calc(var(--page-w)*2);height:var(--page-h);transform-style:preserve-3d;transition:transform .6s}
+.book.closed{transform:translateX(calc(var(--page-w)*-.5))}  /* centre the cover while closed */
+.book.end{transform:translateX(calc(var(--page-w)*.5))}      /* centre back cover at the end  */
+
+/* ##############################################################################
+   LEAVES: each sheet sits on the right half and hinges on the spine (left edge)
+   ############################################################################## */
+.leaf{position:absolute;top:0;left:50%;width:var(--page-w);height:100%;
+  transform-origin:left center;transform-style:preserve-3d;
+  transition:transform .9s cubic-bezier(.6,.05,.25,1)}
+.leaf.flipped{transform:rotateY(-180deg)}
+
+/* ##############################################################################
+   PAGES: front and back faces of each sheet
+   ############################################################################## */
+.page{position:absolute;inset:0;background:var(--paper);padding:7%;
+  backface-visibility:hidden;display:flex;flex-direction:column;justify-content:center;
+  box-shadow:inset 8px 0 18px -10px rgba(0,0,0,.35);border-radius:0 6px 6px 0}
+.page.back{transform:rotateY(180deg);border-radius:6px 0 0 6px;
+  box-shadow:inset -8px 0 18px -10px rgba(0,0,0,.35)}
+
+.cover{background:var(--accent);color:#f4ecdd;text-align:center}
+.cover h1{font-size:calc(var(--page-w)*.16);line-height:1.1}
+.letter h2{font-size:1.3rem;margin-bottom:.8rem}
+.letter p{font-size:.95rem;line-height:1.6}
+.sign{font-family:'Homemade Apple',cursive;margin-top:1rem}
+
+/* ##############################################################################
+   PHOTO LAYOUTS: .grid = 2x2 collage, .polaroid = single taped photo
+   ############################################################################## */
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:6px;height:100%}
+.grid img,.polaroid img{width:100%;height:100%;object-fit:cover;background:#d9cdb8}
+.polaroid{background:#fff;padding:10px 10px 40px;transform:rotate(-3deg);box-shadow:0 6px 14px rgba(0,0,0,.3);height:75%}
+.polaroid figcaption{font-family:'Homemade Apple',cursive;text-align:center;margin-top:8px;font-size:.85rem}
+
+/* ##############################################################################
+   MUSIC BUTTON & HINT TEXT
+   ############################################################################## */
+#musicBtn{position:fixed;top:14px;right:14px;z-index:999;border:0;padding:.5rem .9rem;border-radius:99px;background:var(--accent);color:#fff;font:inherit;cursor:pointer}
+.hint{position:fixed;bottom:12px;width:100%;text-align:center;color:#a99;font-size:.75rem}
+
+
+/* ##############################################################################
+   PASTE THIS AT THE VERY BOTTOM OF style.css  (adds the new page layouts)
+   ############################################################################## */
+
+/* ----- FULL-BLEED PHOTO: one photo fills the whole page, caption fades in at the bottom ----- */
+.page.full{padding:0;overflow:hidden}
+.page.full img,.page.full video{width:100%;height:100%;object-fit:cover;background:#d9cdb8}
+.page.full figcaption{position:absolute;left:0;right:0;bottom:0;padding:16% 7% 7%;color:#fff;
+  background:linear-gradient(transparent,rgba(0,0,0,.65));font-family:'Homemade Apple',cursive;font-size:.85rem}
+
+/* ----- DUO: two photos stacked on top of each other ----- */
+.duo{display:grid;grid-template-rows:1fr 1fr;gap:8px;height:100%}
+.duo img{width:100%;height:100%;object-fit:cover;background:#d9cdb8}
+
+/* ----- PHOTO-BOOTH STRIP: three small photos in a dark tilted strip ----- */
+.strip{display:flex;flex-direction:column;gap:6px;background:#161212;padding:10px;width:58%;height:92%;
+  margin:0 auto;transform:rotate(2deg);box-shadow:0 6px 14px rgba(0,0,0,.35)}
+.strip img{flex:1;min-height:0;width:100%;object-fit:cover;background:#444}
+
+/* ----- QUOTE PAGE: big centred italic text ----- */
+.quote{text-align:center}
+.quote p{font-size:1.25rem;font-style:italic;line-height:1.6}
+
+/* ----- tilt the polaroid the other way (use class="polaroid tilt-right") ----- */
+.polaroid.tilt-right{transform:rotate(3deg)}
+
+/* ----- simple list for a "reasons I love you" page ----- */
+.reasons{list-style:none;padding:0;font-size:.95rem;line-height:1.9}
+.reasons li::before{content:"♥ ";color:var(--accent)}

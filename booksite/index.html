@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Our Book</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ################################################################################
+     MUSIC: put your mp3 in this folder and change the filename below.
+     Browsers block autoplay, so the music starts when she taps the button.
+     ################################################################################ -->
+<audio id="song" src="song.mp3" loop></audio>
+<button id="musicBtn" aria-label="Toggle music">♪ play music</button>
+
+<div class="scene">
+  <div class="book" id="book">
+
+    <!-- ############################################################################
+         HOW PAGES WORK: every <section class="leaf"> is ONE sheet of paper.
+         .front = the RIGHT-hand page while the sheet lies on the right.
+         .back  = the LEFT-hand page after the sheet has been turned.
+         Copy a whole leaf to add more pages. Swap photos/photoX.jpg for yours.
+         ############################################################################ -->
+
+    <!-- LEAF 1: cover (front) + inside cover letter (back) -->
+    <section class="leaf">
+      <div class="page front cover"><h1>Our<br>Story</h1><p>Khumo &amp; Mandla</p></div>
+      <div class="page back letter">
+        <h2>Dear Khumo,</h2>
+        <p>My bright warm day in cold winter nights. I dedicate this site to you my beautiful lady. To look back on what we are.</p>
+        <p class="sign">Yours, Mandla</p>
+      </div>
+    </section>
+
+    <!-- LEAF 2: photo collage right, quote left -->
+    <section class="leaf">
+      <div class="page front">
+        <div class="grid">
+          <img src="photos/photo1.jpeg" alt="">
+          <img src="photos/photo2.jpeg" alt="">
+          <img src="photos/photo3.jpeg" alt="">
+          <img src="photos/photo4.jpeg" alt="">
+        </div>
+      </div>
+      <div class="page back letter"><h2>A glimpse of us</h2><p>The mosquitoes were killin me but wowoww I was happy. Look at my lady okes. When I hear you laugh, I feel greedy. As though all the Lord's creations would envy me.</p></div>
+    </section>
+
+    <!-- LEAF 3: one big polaroid right, date + caption left -->
+    <section class="leaf">
+      <div class="page front">
+        <figure class="polaroid"><img src="photos/photo5.jpeg" alt=""><figcaption>our first date</figcaption></figure>
+      </div>
+      <div class="page back letter"><h2>December 7th 2026</h2><p>Though reality didn't quite go my way that day, it truly still worked in my favor. The day you said yes is the day I gained the world.</p></div>
+    </section>
+
+
+    <!-- ##############################################################################
+     HOW TO USE: in index.html, paste everything BELOW this comment
+     directly AFTER "LEAF 3" and BEFORE the final "LEAF 4" (the one that ends with
+     "To be continued…"). The ending leaf must always stay LAST.
+     No JavaScript changes needed: script.js counts the leaves by itself.
+     Photos: photos/photo6.jpg … photo17.jpg   (rename to your own files)
+     ############################################################################## -->
+
+<!-- LEAF A: full-page photo on the right, two stacked photos on the left -->
+<section class="leaf">
+  <div class="page front full">
+  <figure style="height:100%">
+    <video src="photos/clip.mp4" autoplay muted loop playsinline preload="metadata"></video>
+    <figcaption>I was sick ey.</figcaption>
+  </figure>
+</div>
+  <div class="page back">
+    <div class="duo"><img src="photos/photo7.jpeg" alt=""><img src="photos/photo8.jpeg" alt=""></div>
+  </div>
+</section>
+
+<!-- LEAF B: photo-booth strip on the right, quote on the left -->
+<section class="leaf">
+  <div class="page front">
+    <div class="strip"><img src="photos/photo9.jpeg" alt=""><img src="photos/photo10.jpeg" alt=""><img src="photos/photo11.jpeg" alt=""></div>
+  </div>
+  <div class="page back letter quote"><p>"I wanna go to heaven" but the Lord has truly let you give me a taste of it.</p></div>
+</section>
+
+<!-- LEAF C: 2x2 collage on the right, tilted polaroid on the left -->
+<section class="leaf">
+  <div class="page front">
+    <div class="grid"><img src="photos/photo12.jpeg" alt=""><img src="photos/photo13.jpeg" alt=""><img src="photos/photo14.jpeg" alt=""><img src="photos/photo15.jpeg" alt=""></div>
+  </div>
+  <div class="page back">
+    <figure class="polaroid tilt-right"><img src="photos/photo16.jpeg" alt=""><figcaption>our favourite trip</figcaption></figure>
+  </div>
+</section>
+
+<!-- LEAF D: full-page photo on the right, reasons list on the left -->
+<section class="leaf">
+  <div class="page front full">
+    <figure style="height:100%"><img src="photos/photo17.jpeg" alt=""><figcaption>another caption</figcaption></figure>
+  </div>
+  <div class="page back letter">
+    <h2>Why I love you</h2>
+    <ul class="reasons"><li>Reason one</li><li>Reason two</li><li>Reason three</li><li>Reason four</li></ul>
+  </div>
+</section>
+
+
+    <!-- LEAF 4: final page -->
+    <section class="leaf">
+      <div class="page front letter"><h2>To be continued…</h2><p>Add as many leaves as you like.</p></div>
+      <div class="page back cover"><p>I love you ♥</p></div>
+    </section>
+
+  </div>
+</div>
+
+<p class="hint">tap the right side to turn the page · left side to go back · or use ← →</p>
+<script src="script.js"></script>
+</body>
+</html>
